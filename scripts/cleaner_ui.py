@@ -55,10 +55,10 @@ except ImportError:
 # 尝试多种方式导入parameters_copypaste
 parameters_copypaste = None
 try:
-    import modules.generation_parameters_copypaste as parameters_copypaste
+    from modules import infotext_utils as parameters_copypaste
 except ImportError:
     try:
-        from modules import generation_parameters_copypaste as parameters_copypaste
+        import modules.generation_parameters_copypaste as parameters_copypaste
     except ImportError:
         try:
             # 查找正确的导入路径
@@ -74,12 +74,14 @@ try:
     from litelama.model import download_file
     CLEANER_AVAILABLE = True
 except Exception as e:
+    LiteLama = None
+    download_file = None
     CLEANER_AVAILABLE = False
     print(f"Warning: Could not import litelama library: {e}")
     print("Image cleaner functionality will be disabled.")
 
 
-class LiteLama2(LiteLama):
+class LiteLama2(LiteLama if LiteLama is not None else object):
     _instance = None
     
     def __new__(cls, *args, **kw):
